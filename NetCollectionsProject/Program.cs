@@ -45,13 +45,50 @@ foreach (var p in persons)
 
 
 LinkedList<int> list = new();
+for (int i = 0; i < 10; i++)
+    list.AddLast(random.Next(0, 99));
+foreach(var node in list)
+    Console.Write($"{node} ");
+Console.WriteLine();
+
+Console.Write("Input node: ");
+int key = Int32.Parse(Console.ReadLine());
+var nodeFind = list.Find(key);
+
+if(nodeFind is not null)
+{
+    list.AddBefore(nodeFind, 100);
+    list.AddAfter(nodeFind, 200);
+
+}
+
+foreach (var node in list)
+    Console.Write($"{node} ");
+Console.WriteLine();
+
+
+
 
 Dictionary<int, string> dic = new();
 dic.Add(10, "Ten");
 dic.Add(5, "Five");
+dic.Add(2, "Two");
+dic.Add(7, "Seven");
 
-foreach(var d in dic)
+
+foreach (var d in dic)
     Console.WriteLine($"[{d.Key}] => {d.Value}");
+
+var keys = dic.Keys;
+foreach(var k in keys)
+    Console.Write($"{k} ");
+Console.WriteLine();
+
+var values = dic.Values;
+foreach (var v in values)
+    Console.Write($"{v} ");
+Console.WriteLine();
+
 
 Dictionary<string, string> books = new();
 books.Add("Tolstoy", "War and Piece");
